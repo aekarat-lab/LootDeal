@@ -1,0 +1,4 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import LootBot from '../components/LootBot';
+export default function Login(){const [submitted,setSubmitted]=useState(false);return <main className="login-page"><section className="login-card"><LootBot size={50}/><h1>ยินดีต้อนรับสู่ LootDeal</h1><p className="muted">เกมที่ชอบ ในราคาที่ใช่</p><div className="demo-note">ต้นแบบ • ระบบบัญชียังไม่เปิดให้บริการ<br/>คุณสามารถใช้ Wishlist ได้ทันทีบนอุปกรณ์นี้</div><form onSubmit={e=>{e.preventDefault();setSubmitted(true)}}><label>อีเมล<input type="email" required placeholder="you@example.com"/></label><button className="button" type="submit">ลองเข้าสู่ระบบ →</button></form>{submitted&&<p role="status" className="green">นี่คือหน้าตัวอย่าง ยังไม่มีการส่งหรือบันทึกข้อมูลบัญชี</p>}<Link to="/wishlist">เปิดรายการโปรดของฉัน →</Link></section></main>}

@@ -1,0 +1,2 @@
+import type { Edition } from '../types/game';
+export default function EditionSelector({value,editions,onChange}:{value:Edition;editions:Edition[];onChange:(e:Edition)=>void}){return <div className="edition-selector"><span>Edition</span><div className="tabs">{editions.map(e=><button key={e} className={e===value?'selected':''} aria-pressed={e===value} onClick={()=>onChange(e)}>{e}</button>)}</div></div>}

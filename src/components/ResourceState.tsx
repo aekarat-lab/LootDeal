@@ -1,0 +1,2 @@
+import type { ReactNode } from 'react';
+export default function ResourceState({loading,error,empty,retry,children}:{loading:boolean;error:boolean;empty:boolean;retry:()=>void;children:ReactNode}){if(loading)return <div className="resource-state" role="status">กำลังโหลด...</div>;if(error)return <div className="resource-state" role="alert">โหลดข้อมูลไม่สำเร็จ <button className="button small" onClick={retry}>ลองอีกครั้ง</button></div>;if(empty)return <div className="resource-state">ยังไม่มีข้อมูลในขณะนี้</div>;return <>{children}</>}

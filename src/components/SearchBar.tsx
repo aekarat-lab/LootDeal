@@ -1,0 +1,7 @@
+import { useState } from 'react';
+import { Search } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { gameRepository, money } from '../data/games';
+import Platforms from './Platforms';
+export default function SearchBar(){const [query,setQuery]=useState('');const [open,setOpen]=useState(false);const navigate=useNavigate();const results=gameRepository.search(query).slice(0,5);return <div className="search-wrap" onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setOpen(false)}}><form className="search-bar" onSubmit={e=>{e.preventDefault();setOpen(false);navigate(`/search?q=${encodeURIComponent(query)}`)}}><Search size={21}/><input aria-label="ค้นหาเกม" placeholder="ค้นหาเกม... (เช่น Elden Ring, GTA, FIFA...)" value={query} onFocus={()=>setOpen(true)} onChange={e=>{setQuery(e.target.value);setOpen(true)}} onKeyDown={e=>{if(e.key==='Escape')setOpen(false)}}/></form>{open&&query&&<div className="search-results">{results.length?results.map(g=><Link key={g.id} to={`/game/${g.slug}`} onClick={()=>{setOpen(false);setQuery('')}}><img src={g.cover} alt=""/><span><strong>{g.title}</strong><Platforms platforms={g.platforms}/></span><b>{money(g.lowestPrice)}</b></Link>):<p>ไม่พบเกม ลองชื่อเกม แนวเกม หรือแพลตฟอร์มอื่น</p>}<Link to={`/search?q=${encodeURIComponent(query)}`} onClick={()=>setOpen(false)} className="all-results">ดูผลการค้นหาทั้งหมด →</Link></div>}</div>}
+

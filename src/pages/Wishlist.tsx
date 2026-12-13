@@ -1,0 +1,9 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Bell, TrendingDown } from 'lucide-react';
+import { useWishlist } from '../state';
+import { games, money } from '../data/games';
+import GameCard from '../components/GameCard';
+import LootBot from '../components/LootBot';
+function Alert({id,price}:{id:string;price:number}){const [target,setTarget]=useState(()=>{try{return localStorage.getItem(`alert-${id}`)||''}catch{return ''}});const [saved,setSaved]=useState(false);return <form className="alert-form" onSubmit={e=>{e.preventDefault();try{localStorage.setItem(`alert-${id}`,target);setSaved(true)}catch{setSaved(false)}}}><label htmlFor={`alert-${id}`}><Bell size={13}/> แจ้งเตือนเมื่อราคาต่ำกว่า...</label><div><input id={`alert-${id}`} type="number" min="1" max={price} required placeholder="฿ ราคาเป้าหมาย" value={target} onChange={e=>{setTarget(e.target.value);setSaved(false)}}/><button type="submit">บันทึก</button></div>{saved&&<small role="status">บันทึกแล้ว • ยังไม่ส่งการแจ้งเตือนจริง</small>}</form>}
+export default function Wishlist(){const {ids}=useWishlist();const selected=games.filter(g=>ids.includes(g.id));return <main className="container listing"><p className="eyebrow">YOUR NEXT ADVENTURE</p><h1>รายการโปรดของคุณ</h1><p className="muted">ติดตามเกมที่อยากเล่น รอราคาที่ใช่ • {selected.length} เกม</p>{selected.length?<><div className="game-grid wishlist-grid">{selected.map(g=><div key={g.id}><GameCard game={g}/><p className="price-change"><TrendingDown size={15}/> ลดจากราคาปกติ {money(g.normalPrice-g.lowestPrice)}</p><Alert id={g.id} price={g.lowestPrice}/></div>)}</div><p className="fine-print">รายการโปรดและราคาเป้าหมายบันทึกในเบราว์เซอร์นี้ การแจ้งเตือนจะพร้อมใช้งานในอนาคต</p></>:<div className="empty"><LootBot size={72}/><h2>LootBot กำลังรอเกมโปรดของคุณ</h2><p>กดหัวใจบนเกมที่สนใจ เพื่อเก็บไว้เปรียบเทียบราคาภายหลัง</p><Link className="button" to="/search">ค้นหาเกมยอดนิยม →</Link></div>}</main>}
